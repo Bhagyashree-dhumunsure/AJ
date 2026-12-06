@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: javadockerapp-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: javadockerapp
+  template:
+    metadata:
+      labels:
+        app: javadockerapp
+    spec:
+      containers:
+        - name: javadockerapp
+          image: docker-example:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+
+
+#service
+apiVersion: v1
+kind: Service
+metadata:
+  name: javadockerapp-service
+spec:
+  type: NodePort
+  selector:
+    app: javadockerapp
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
